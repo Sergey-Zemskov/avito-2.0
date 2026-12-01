@@ -1,4 +1,4 @@
-{% extends "base.html" %}{% block title %}Объявления{% endblock %}{% block content %}
+{% extends "base.html" %}{% block title %}Портал частных объявлений{% endblock %}{% block content %}
 <h1 class="page-title">Объявления рядом</h1>
 <form class="search-form" method="GET" action="/"><input name="q" placeholder="Что ищете?" value="{{ search_query }}"><input name="city" placeholder="Город" value="{{ selected_city }}">
 <select name="category_id"><option value="">Все категории</option>{% for c in categories %}<option value="{{ c[0] }}" {% if selected_category == c[0]|string %}selected{% endif %}>{{ c[1] }}</option>{% endfor %}</select>
