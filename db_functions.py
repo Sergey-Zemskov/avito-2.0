@@ -27,8 +27,8 @@ def register_user(login, password):
     cursor = connection.cursor()
     try:
         cursor.execute(
-            "INSERT INTO users (login, password_hash, role) VALUES (?, ?, ?) RETURNING id",
-            (login, hash_password(password), "user")
+            "INSERT INTO users (login, password_hash) VALUES (?, ?) RETURNING id",
+            (login, hash_password(password))
         )
         user_id = cursor.fetchone()[0]
         connection.commit()
@@ -46,7 +46,7 @@ def login_user(login, password):
     cursor = connection.cursor()
     try:
         cursor.execute(
-            "SELECT id, login, role FROM users WHERE login = ? AND password_hash = ?",
+            "SELECT id, login FROM users WHERE login = ? AND password_hash = ?",
             (login, hash_password(password))
         )
         return cursor.fetchone()
@@ -59,7 +59,7 @@ def get_user_by_id(user_id):
     connection = get_connection()
     cursor = connection.cursor()
     try:
-        cursor.execute("SELECT id, login, role FROM users WHERE id = ?", (user_id,))
+        cursor.execute("SELECT id, login FROM users WHERE id = ?", (user_id,))
         return cursor.fetchone()
     finally:
         cursor.close()

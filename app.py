@@ -92,7 +92,7 @@ def login():
     if request.method == "POST":
         user = db.login_user(request.form.get("login", "").strip(), request.form.get("password", ""))
         if user:
-            session["user_id"], session["login"], session["role"] = user[0], user[1], user[2]
+            session["user_id"], session["login"] = user[0], user[1]
             flash("Вы успешно вошли в аккаунт.")
             return redirect(url_for("index"))
         flash("Неверный логин или пароль.")
