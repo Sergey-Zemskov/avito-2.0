@@ -1,7 +1,3 @@
-/* ============================================================
-   Учебный сайт объявлений — чёрно-белая тема
-   ============================================================ */
-
 * { box-sizing: border-box; }
 
 body {
@@ -15,7 +11,6 @@ body {
 a { color: #000000; text-decoration: underline; }
 a:hover { text-decoration: underline; }
 
-/* ---------- шапка ---------- */
 .site-header {
     background: #ffffff;
     border-bottom: 2px solid #000000;
@@ -39,7 +34,7 @@ a:hover { text-decoration: underline; }
     text-decoration: none;
 }
 
-.logo span { color: #000000; }    /* точка в логотипе */
+.logo span { color: #000000; }
 
 .nav {
     display: flex;
@@ -58,7 +53,6 @@ a:hover { text-decoration: underline; }
     text-decoration: none;
 }
 
-/* ---------- основной блок ---------- */
 main {
     max-width: 1100px;
     margin: 20px auto;
@@ -71,7 +65,6 @@ main {
     margin: 0 0 15px;
 }
 
-/* ---------- панели и формы ---------- */
 .search-form,
 .form-card,
 .panel,
@@ -116,7 +109,6 @@ button:hover, .button:hover { text-decoration: none; }
     border-color: #666666;
 }
 
-/* ---------- карточки объявлений ---------- */
 .ad-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
@@ -132,7 +124,7 @@ button:hover, .button:hover { text-decoration: none; }
 
 .ad-photo {
     height: 160px;
-    background: #e6e6e6;          /* серый плейсхолдер под фото */
+    background: #e6e6e6;          
     display: flex;
     align-items: center;
     justify-content: center;
@@ -162,7 +154,6 @@ button:hover, .button:hover { text-decoration: none; }
 
 .ad-meta { font-size: 13px; color: #555555; }
 
-/* ---------- всплывающие сообщения ---------- */
 .flash-container { margin-bottom: 14px; }
 
 .flash {
@@ -177,12 +168,10 @@ button:hover, .button:hover { text-decoration: none; }
 .flash.error { background: #f2f2f2; border-color: #999999; border-left-color: #000000; }
 .flash.success { background: #f2f2f2; border-color: #999999; border-left-color: #000000; }
 
-/* ---------- формы ---------- */
 .form-card { max-width: 640px; margin: 0 auto 18px; }
 .form-card label { display: block; font-weight: bold; margin: 11px 0 5px; }
 .form-card input, .form-card select, .form-card textarea { width: 100%; }
 
-/* ---------- страница объявления ---------- */
 .detail-layout {
     display: grid;
     grid-template-columns: minmax(0, 1.3fr) minmax(270px, 0.8fr);
@@ -208,7 +197,6 @@ button:hover, .button:hover { text-decoration: none; }
     color: #000000;
 }
 
-/* ---------- чат ---------- */
 .message {
     background: #f2f2f2;
     border: 1px solid #999999;
@@ -219,14 +207,13 @@ button:hover, .button:hover { text-decoration: none; }
 }
 
 .message.mine {
-    background: #e6e6e6;          /* свои сообщения — чуть темнее серым */
+    background: #e6e6e6;         
     border-color: #666666;
     margin-left: auto;
 }
 
 .message strong { color: #000000; }
 
-/* ---------- таблицы ---------- */
 .table-wrap {
     overflow: auto;
 }
@@ -235,7 +222,6 @@ table { border-collapse: collapse; width: 100%; }
 th, td { text-align: left; padding: 10px; border-bottom: 1px solid #cccccc; }
 th { background: #e6e6e6; font-weight: bold; color: #000000; }
 
-/* ---------- адаптивность ---------- */
 @media (max-width: 700px) {
     .header-inner { gap: 10px; }
     .nav { width: 100%; }
