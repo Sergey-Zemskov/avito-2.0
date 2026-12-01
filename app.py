@@ -4,8 +4,8 @@ from werkzeug.utils import secure_filename
 import db_functions as db
 
 app = Flask(__name__)
-app.secret_key = "avito-secret-key"  # Для постоянного использования замени на случайный ключ.
-app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024  # Максимум 5 МБ на запрос.
+app.secret_key = "avito-secret-key"
+app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
 ALLOWED_IMAGE_TYPES = {"image/jpeg", "image/png", "image/gif", "image/webp"}
 
 
@@ -31,7 +31,6 @@ def read_uploaded_image():
         raise ValueError("Выбран пустой файл.")
     if len(data) > 5 * 1024 * 1024:
         raise ValueError("Размер фотографии не должен превышать 5 МБ.")
-    # Проверяем сигнатуры, чтобы не принимать файл только по расширению.
     valid = (
         data.startswith(b"\xff\xd8\xff") or
         data.startswith(b"\x89PNG\r\n\x1a\n") or

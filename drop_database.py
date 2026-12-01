@@ -7,7 +7,7 @@ import argparse
 # ============================================================
 #  ПУТЬ (ТОТ ЖЕ, ЧТО В db_functions.py И create_database.py)
 # ============================================================
-DB_DIR  = "/opt/avito_db"
+DB_DIR  = "/opt/avito_db/AVITO.DB"
 DB_NAME = "AVITO.DB"
 DB_PATH = os.path.join(DB_DIR, DB_NAME)
 

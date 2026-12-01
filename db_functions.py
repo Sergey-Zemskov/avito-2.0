@@ -2,7 +2,6 @@ import fdb
 import hashlib
 
 
-# Настройки подключения к Firebird
 DB_PATH = "/opt/avito_db/AVITO.DB"
 HOST = "localhost"
 USER = "sysdba"
