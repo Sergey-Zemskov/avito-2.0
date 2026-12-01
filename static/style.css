@@ -1,6 +1,5 @@
 /* ============================================================
-   Учебный сайт объявлений — зелёная тема
-   Цвета подобраны вручную под насыщенный зелёный
+   Учебный сайт объявлений — чёрно-белая тема
    ============================================================ */
 
 * { box-sizing: border-box; }
@@ -8,18 +7,18 @@
 body {
     margin: 0;
     font-family: "Segoe UI", Arial, sans-serif;
-    background: #f0f4ec;          /* светло-зелёный фон страницы */
-    color: #232a20;
+    background: #ffffff;
+    color: #000000;
     font-size: 15px;
 }
 
-a { color: #1d7a2e; text-decoration: none; }
+a { color: #000000; text-decoration: underline; }
 a:hover { text-decoration: underline; }
 
 /* ---------- шапка ---------- */
 .site-header {
     background: #ffffff;
-    border-bottom: 3px solid #2e9e42;
+    border-bottom: 2px solid #000000;
 }
 
 .header-inner {
@@ -35,20 +34,12 @@ a:hover { text-decoration: underline; }
 .logo {
     font-size: 27px;
     font-weight: bold;
-    color: #1d7a2e;
+    color: #000000;
     letter-spacing: 0;
+    text-decoration: none;
 }
 
-.logo span { color: #3fbf58; }    /* точка в логотипе */
-
-.search-link {
-    flex: 1;
-    min-width: 190px;
-    padding: 9px 11px;
-    background: #f2f7f0;
-    border: 1px solid #cfe3c8;
-    color: #4f6b46;
-}
+.logo span { color: #000000; }    /* точка в логотипе */
 
 .nav {
     display: flex;
@@ -57,13 +48,14 @@ a:hover { text-decoration: underline; }
     gap: 12px;
 }
 
-.nav a { color: #2c3428; font-size: 14px; }
+.nav a { color: #000000; font-size: 14px; }
 
 .nav .add-btn {
-    background: #2e9e42;
-    color: #ffffff;
+    background: #e6e6e6;
+    color: #000000;
     padding: 9px 12px;
-
+    border: 1px solid #000000;
+    text-decoration: none;
 }
 
 /* ---------- основной блок ---------- */
@@ -83,9 +75,10 @@ main {
 .search-form,
 .form-card,
 .panel,
-.chat-box {
+.chat-box,
+.table-wrap {
     background: #ffffff;
-    border: 1px solid #d4e0cc;
+    border: 1px solid #999999;
 
     padding: 15px;
     margin-bottom: 18px;
@@ -95,7 +88,7 @@ main {
 
 input, select, textarea {
     font: inherit;
-    border: 1px solid #b5c9ab;
+    border: 1px solid #999999;
 
     padding: 9px;
     background: #ffffff;
@@ -103,25 +96,24 @@ input, select, textarea {
 }
 
 .search-form input { flex: 1; min-width: 150px; }
-.search-form button { background: #2e9e42; }
 
 button, .button {
     display: inline-block;
     padding: 9px 13px;
-    border: 1px solid #247c34;
+    border: 1px solid #000000;
 
-    background: #2e9e42;
-    color: #ffffff;
+    background: #e6e6e6;
+    color: #000000;
     cursor: pointer;
     font: inherit;
+    text-decoration: none;
 }
 
 button:hover, .button:hover { text-decoration: none; }
 
 .button.secondary, button.secondary {
-    background: #edf4e9;
-    border-color: #b8cfa9;
-    color: #225c2d;
+    background: #ffffff;
+    border-color: #666666;
 }
 
 /* ---------- карточки объявлений ---------- */
@@ -133,21 +125,21 @@ button:hover, .button:hover { text-decoration: none; }
 
 .ad-card {
     background: #ffffff;
-    border: 1px solid #d4e0cc;
+    border: 1px solid #999999;
 
     overflow: hidden;
 }
 
 .ad-photo {
     height: 160px;
-    background: #e3edd9;          /* серо-зелёный плейсхолдер под фото */
+    background: #e6e6e6;          /* серый плейсхолдер под фото */
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #55724a;
+    color: #555555;
     font-size: 20px;
     overflow: hidden;
-    border-bottom: 1px solid #d0dec6;
+    border-bottom: 1px solid #cccccc;
 }
 
 .ad-photo img { width: 100%; height: 100%; object-fit: cover; }
@@ -155,7 +147,7 @@ button:hover, .button:hover { text-decoration: none; }
 .ad-info { padding: 11px; }
 
 .ad-title {
-    color: #1d7a2e;
+    color: #000000;
     line-height: 1.35;
     min-height: 38px;
     display: block;
@@ -165,25 +157,25 @@ button:hover, .button:hover { text-decoration: none; }
     font-size: 19px;
     font-weight: bold;
     margin: 8px 0;
-    color: #1c2b16;
+    color: #000000;
 }
 
-.ad-meta { font-size: 13px; color: #66795d; }
+.ad-meta { font-size: 13px; color: #555555; }
 
 /* ---------- всплывающие сообщения ---------- */
 .flash-container { margin-bottom: 14px; }
 
 .flash {
     padding: 10px;
-    background: #fff9e0;
-    border: 1px solid #e8d48a;
-    border-left: 4px solid #e6c94f;
+    background: #ffffff;
+    border: 1px solid #999999;
+    border-left: 4px solid #666666;
     margin-bottom: 7px;
 
 }
 
-.flash.error { background: #ffe9e9; border-color: #dbaaaa; border-left-color: #d9534f; }
-.flash.success { background: #e7f6e3; border-color: #a9d2a0; border-left-color: #2e9e42; }
+.flash.error { background: #f2f2f2; border-color: #999999; border-left-color: #000000; }
+.flash.success { background: #f2f2f2; border-color: #999999; border-left-color: #000000; }
 
 /* ---------- формы ---------- */
 .form-card { max-width: 640px; margin: 0 auto 18px; }
@@ -198,8 +190,8 @@ button:hover, .button:hover { text-decoration: none; }
 }
 
 .detail-photo {
-    background: #e3edd9;
-    border: 1px solid #d0dec6;
+    background: #e6e6e6;
+    border: 1px solid #999999;
     min-height: 280px;
     display: flex;
     justify-content: center;
@@ -213,13 +205,13 @@ button:hover, .button:hover { text-decoration: none; }
     font-size: 26px;
     font-weight: bold;
     margin: 0 0 12px;
-    color: #1d7a2e;
+    color: #000000;
 }
 
 /* ---------- чат ---------- */
 .message {
-    background: #f3f8ef;
-    border: 1px solid #d5e3cc;
+    background: #f2f2f2;
+    border: 1px solid #999999;
     padding: 10px;
     margin: 9px 0;
     max-width: 80%;
@@ -227,26 +219,21 @@ button:hover, .button:hover { text-decoration: none; }
 }
 
 .message.mine {
-    background: #ddf1d4;          /* свои сообщения — светло-зелёные */
-    border-color: #b4d5a6;
+    background: #e6e6e6;          /* свои сообщения — чуть темнее серым */
+    border-color: #666666;
     margin-left: auto;
 }
 
-.message strong { color: #1d7a2e; }
+.message strong { color: #000000; }
 
 /* ---------- таблицы ---------- */
 .table-wrap {
     overflow: auto;
-    background: #ffffff;
-    border: 1px solid #cfe0c5;
-
 }
 
 table { border-collapse: collapse; width: 100%; }
-th, td { text-align: left; padding: 10px; border-bottom: 1px solid #e0e8d9; }
-th { background: #eef5e9; font-weight: bold; color: #27401f; }
-
-/* ---------- подвал (не используется) ---------- */
+th, td { text-align: left; padding: 10px; border-bottom: 1px solid #cccccc; }
+th { background: #e6e6e6; font-weight: bold; color: #000000; }
 
 /* ---------- адаптивность ---------- */
 @media (max-width: 700px) {

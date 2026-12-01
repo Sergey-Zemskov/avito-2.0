@@ -242,7 +242,8 @@ def get_user_ads(user_id):
     try:
         cursor.execute(
             """
-            SELECT ads.id, ads.title, ads.price, ads.city, categories.name
+            SELECT ads.id, ads.title, ads.price, ads.city, categories.name,
+                   CASE WHEN ads.image IS NULL THEN 0 ELSE 1 END
             FROM ads JOIN categories ON ads.category_id = categories.id
             WHERE ads.user_id = ? ORDER BY ads.id DESC
             """,
